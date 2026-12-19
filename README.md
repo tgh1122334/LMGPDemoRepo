@@ -1,5 +1,5 @@
 # LMGPDemoRepo
-Data and code for LMGP
+Data and code for [Prediction for Distributional Outcomes in High-Performance Computing I/O Variability](https://academic.oup.com/jrsssc/article/73/3/561/7584958)
 
 # IOzone data
 The IOzone data is in `Data`:
