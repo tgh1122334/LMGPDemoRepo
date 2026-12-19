@@ -101,6 +101,7 @@ lmgp_EM = function(
   mat_cted = diag(int_n) - matrix(1, ncol = int_n, nrow = int_n)/int_n
   em_rep_list = list()
   vec_nll2 = rep(NA,num_iter)
+  vec_nll1 = rep(NA,num_iter)
   for(iter in 1:num_iter)
   {
     ##matrix
@@ -184,6 +185,7 @@ lmgp_EM = function(
     num_g = optim_obj1$par[int_p + 1]
     vec_rho = optim_obj2$par
     vec_nll2[iter] = optim_obj2$value
+    vec_nll1[iter] = optim_obj1$value
     
     mat_omega_eps = block_corrM(
       datalist$x,
@@ -229,7 +231,10 @@ lmgp_EM = function(
     {
       if((iter > 50))
       {
-        num_rat = sd(vec_nll2[(iter - 40):iter])/abs(mean(vec_nll2[(iter - 40):iter]))
+        win = (iter - 40):iter
+        num_rat1 = sd(vec_nll1[win])/abs(mean(vec_nll1[win]))
+        num_rat2 = sd(vec_nll2[win])/abs(mean(vec_nll2[win]))
+        num_rat = max(num_rat1, num_rat2)
         if(num_rat < 0.0001)
         {
           return(em_rep_list)
@@ -279,7 +284,7 @@ predict_lmgp_EM = function(
   mat_sigma_eps_test = block_corrM(
     newdatalist$x,
     vec_thetahat[1:ndim],
-    vec_thetahat[ndim],
+    vec_thetahat[ndim+1],
     newdatalist$num_lev
   ) * num_sigma_eps_sq
   
@@ -336,6 +341,7 @@ lmgp_EM_seppar = function(
   require(mvtnorm)
   em_rep_list = list()
   vec_nll2 = rep(NA,num_iter)
+  vec_nll1 = rep(NA,num_iter)
   ##get a starting nlikeliother parameters
   muhat = rep(0, ncates)
   sigma_eps_sq = rep(1.0,ncates)
@@ -504,6 +510,7 @@ lmgp_EM_seppar = function(
     #   browser()
     # }
     vec_nll2[ii] = mod_nll2$value
+    vec_nll1[ii] = sum(vapply(ll_optim_nll1, function(z) z$value, numeric(1)))
     ##renew sigmasq
     mat_omega_alp = sigma_alpha_inv_gen_CSK_W(
       datalist$x,
@@ -531,7 +538,10 @@ lmgp_EM_seppar = function(
     {
       if((ii > 50))
       {
-        num_rat = sd(vec_nll2[(ii - 40):ii])/abs(mean(vec_nll2[(ii - 40):ii]))
+        win = (ii - 40):ii
+        num_rat1 = sd(vec_nll1[win])/abs(mean(vec_nll1[win]))
+        num_rat2 = sd(vec_nll2[win])/abs(mean(vec_nll2[win]))
+        num_rat = max(num_rat1, num_rat2)
         if(num_rat < 0.0001)
         {
           return(em_rep_list)

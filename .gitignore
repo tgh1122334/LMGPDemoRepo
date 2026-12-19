@@ -1,0 +1,6 @@
+output/
+*.o
+*.dll
+.Rhistory
+/.RData
+/.Rproj.user/

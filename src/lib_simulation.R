@@ -162,7 +162,7 @@ dat_simu_mvnorm_sep = function(n_cate_vec = c(100,100,100), rmax = 3.0)
     
     mat_eps[start_idx:end_idx,start_idx:end_idx] = 
       mat_eps[start_idx:end_idx,start_idx:end_idx]*vec_sigma_epssq[j]
-    vec_mean[start_idx:end_idx] = num_mu[i]
+    vec_mean[start_idx:end_idx] = num_mu[j]
     start_idx=start_idx+n_cate_vec[j]
   }
   
